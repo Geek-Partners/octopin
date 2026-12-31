@@ -1,0 +1,33 @@
+# The same container that `npm run docker:up` and the desktop app make. If you change a setting here,
+# change src/desktop/container.ts too; test/desktop/container.test.ts compares the two.
+#
+#   mkdir -p "$HOME/Octopin"
+#   OCTOPIN_UID=$(id -u) OCTOPIN_GID=$(id -g) docker compose up -d --build
+name: octopin
+services:
+  octopin:
+    container_name: octopin
+    image: octopin:latest
+    build: .
+    user: "${OCTOPIN_UID:-1000}:${OCTOPIN_GID:-1000}"
+    init: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges]
+    shm_size: 512m
+    restart: unless-stopped
+    ports:
+      - 127.0.0.1:4860:4860
+      - 127.0.0.1:4861:4861
+    environment:
+      OCTOPIN_POLL: "1"
+      OCTOPIN_LIBRARY_LABEL: "${HOME}/Octopin"
+    volumes:
+      - type: bind
+        source: "${HOME}/Octopin"
+        target: /library
+      - type: volume
+        source: data
+        target: /data
+volumes:
+  data:
+    name: octopin-data

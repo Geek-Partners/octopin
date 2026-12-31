@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plans and prices, Saltspoke</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+  @theme {
+    --color-petrol: #0d4745;
+    --color-ink: #16211f;
+    --color-slate: #4c5f5b;
+    --color-mist: #e4eeeb;
+    --color-chain: #ffcb2e;
+    --color-lamp: #e5432d;
+    --font-sans: "Avenir Next", Avenir, Inter, "Noto Sans", system-ui, sans-serif;
+    --font-display: "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", sans-serif;
+  }
+  .logo { font-family: "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", sans-serif }
+  h1, h2, h3 { text-wrap: balance }
+  p { text-wrap: pretty }
+  a, button, summary, input, textarea, select { outline-offset: 3px }
+  :focus-visible { outline: 3px solid var(--color-lamp) }
+
+  /* The wheel rolls to the other end of the button, and the words make room for it. */
+  .ride { position: relative; display: inline-flex; align-items: center; height: 60px; padding-inline: 66px 30px;
+    border-radius: 12px; background: var(--color-petrol); color: white; font-weight: 600; font-size: 18px;
+    overflow: hidden; cursor: pointer; transition: background 0.4s }
+  .ride .roll { position: absolute; inset-inline-start: 18px; width: 32px; height: 32px; color: var(--color-chain);
+    transition: inset-inline-start 0.7s cubic-bezier(0.6, 0, 0.2, 1), rotate 0.7s cubic-bezier(0.6, 0, 0.2, 1) }
+  .ride span { transition: translate 0.7s cubic-bezier(0.6, 0, 0.2, 1) }
+  .ride:hover { background: #0a3836 }
+  .ride:hover .roll { inset-inline-start: calc(100% - 50px); rotate: 540deg }
+  .ride:hover span { translate: -38px }
+  [dir="rtl"] .ride:hover .roll { rotate: -540deg }
+  [dir="rtl"] .ride:hover span { translate: 38px }
+  .ride:active { scale: 0.98 }
+
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important } }
+</style>
+</head>
+<body class="bg-white font-sans text-ink antialiased">
+<header class="relative z-10 bg-white">
+  <div class="mx-auto flex h-[88px] w-[1240px] items-center gap-10 text-[17px] font-medium">
+    <a href="home.html" class="flex items-center gap-3 logo text-[30px] font-bold tracking-tight text-petrol" dir="ltr"><svg viewBox="0 0 32 32" class="h-8 w-8" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="16" cy="16" r="13.5" stroke-width="3"/><path d="M16 3v26M4.700 9.500l22.600 13M27.300 9.500l-22.600 13" stroke-width="1.800"/><circle cx="16" cy="16" r="4.500" fill="currentColor" stroke="none"/></svg>Saltspoke</a>
+    <nav class="flex items-center gap-9 ms-auto">
+      <div class="relative">
+        <button id="menu-button" type="button" aria-expanded="false" aria-controls="menu" class="group flex cursor-pointer items-center gap-2 py-2">
+          Services
+          <svg viewBox="0 0 12 8" class="h-2 w-3 transition-transform duration-300 group-aria-expanded:rotate-180" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m1 1.5 5 5 5-5"/></svg>
+        </button>
+        <div id="menu" inert class="invisible absolute start-[-16px] top-full mt-4 w-[380px] -translate-y-2 rounded-2xl bg-white p-2 opacity-0 shadow-[0_24px_60px_-12px_rgb(13_71_69/0.35)] transition-all duration-300 data-open:visible data-open:translate-y-0 data-open:opacity-100">
+          <a href="pricing.html" class="grid grid-cols-[1fr_auto] gap-x-6 rounded-lg px-4 py-3 hover:bg-mist">
+            <span class="font-semibold">Tune-up</span><span class="tabular-nums font-semibold">₪180</span>
+            <span class="text-[15px] text-slate">Gears, brakes, bolts and a wash</span>
+          </a>
+          <a href="pricing.html" class="grid grid-cols-[1fr_auto] gap-x-6 rounded-lg px-4 py-3 hover:bg-mist">
+            <span class="font-semibold">Wheel truing</span><span class="tabular-nums font-semibold">₪90</span>
+            <span class="text-[15px] text-slate">Straight again, per wheel</span>
+          </a>
+          <a href="pricing.html" class="grid grid-cols-[1fr_auto] gap-x-6 rounded-lg px-4 py-3 hover:bg-mist">
+            <span class="font-semibold">Puncture</span><span class="tabular-nums font-semibold">₪45</span>
+            <span class="text-[15px] text-slate">While you wait</span>
+          </a>
+          <a href="pricing.html" class="grid grid-cols-[1fr_auto] gap-x-6 rounded-lg px-4 py-3 hover:bg-mist">
+            <span class="font-semibold">Full rebuild</span><span class="tabular-nums font-semibold">from ₪650</span>
+            <span class="text-[15px] text-slate">Stripped to the frame and back</span>
+          </a>
+          <a href="pricing.html" class="mt-1 block rounded-lg bg-petrol px-4 py-3 font-semibold text-white">Every repair and its price</a>
+        </div>
+      </div>
+      <a href="product.html" class="hover:underline decoration-2 underline-offset-8">Bikes</a>
+      <a href="pricing.html" aria-current="page" class="underline decoration-chain decoration-4 underline-offset-8">Plans</a>
+      <a href="contact.html" class="hover:underline decoration-2 underline-offset-8">The workshop</a>
+    </nav>
+    <a href="contact.html" lang="he" class="border-s-2 border-mist ps-9 text-slate hover:text-ink">עברית</a>
+  </div>
+</header>
+<main>
+  <section class="mx-auto w-[1240px] pb-24 pt-20">
+    <div class="flex items-end justify-between">
+      <h1 class="max-w-[14ch] font-display text-[112px] font-bold leading-[0.96] tracking-[-0.03em] text-petrol">Pay once, ride all year</h1>
+      <fieldset class="mb-3 flex rounded-xl bg-mist p-1.5 text-[17px] font-semibold">
+        <legend class="sr-only">How many bikes</legend>
+        <label class="cursor-pointer rounded-lg px-6 py-3 transition-colors has-checked:bg-petrol has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-lamp"><input type="radio" name="bikes" value="one" checked class="sr-only">One bike</label>
+        <label class="cursor-pointer rounded-lg px-6 py-3 transition-colors has-checked:bg-petrol has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-lamp"><input type="radio" name="bikes" value="two" class="sr-only">Two bikes</label>
+      </fieldset>
+    </div>
+    <table class="mt-16 w-full table-fixed border-separate border-spacing-0 text-[18px]">
+      <colgroup><col class="w-[250px]"><col><col><col></colgroup>
+      <thead><tr><td></td><th scope="col" class="px-8 pt-10 pb-8 text-start align-top font-normal ">
+            <span class="block font-display text-[40px] font-bold leading-none tracking-tight">As it breaks</span>
+            <span class="mt-2 block text-[17px] text-slate">No plan, pay per repair</span>
+            <span class="mt-8 block font-display text-[76px] font-bold leading-none tracking-tight tabular-nums">₪0</span>
+            <span class="mt-1 block text-[17px] text-slate">until something breaks</span>
+          </th><th scope="col" class="px-8 pt-10 pb-8 text-start align-top font-normal ">
+            <span class="block font-display text-[40px] font-bold leading-none tracking-tight">Season</span>
+            <span class="mt-2 block text-[17px] text-slate">For weekend and beach rides</span>
+            <span class="mt-8 block font-display text-[76px] font-bold leading-none tracking-tight tabular-nums"><span data-price data-one="₪390" data-two="₪690">₪390</span></span>
+            <span class="mt-1 block text-[17px] text-slate">a year</span>
+          </th><th scope="col" class="px-8 pt-10 pb-8 text-start align-top font-normal rounded-t-2xl bg-chain">
+            <span class="block font-display text-[40px] font-bold leading-none tracking-tight">Daily</span>
+            <span class="mt-2 block text-[17px] text-ink">For the ride to work</span>
+            <span class="mt-8 block font-display text-[76px] font-bold leading-none tracking-tight tabular-nums"><span data-price data-one="₪790" data-two="₪1,390">₪790</span></span>
+            <span class="mt-1 block text-[17px] text-ink">a year</span>
+          </th></tr></thead>
+      <tbody>
+        <tr><th scope="row" class="border-t border-ink/15 py-5 pe-6 text-start font-medium text-slate">Yearly tune-up</th><td class="border-t border-ink/15 px-8 py-5 ">₪180</td><td class="border-t border-ink/15 px-8 py-5 ">1 included</td><td class="border-t border-ink/15 px-8 py-5 bg-chain font-semibold">3 included</td></tr>
+        <tr><th scope="row" class="border-t border-ink/15 py-5 pe-6 text-start font-medium text-slate">Punctures</th><td class="border-t border-ink/15 px-8 py-5 ">₪45 each</td><td class="border-t border-ink/15 px-8 py-5 ">2 included</td><td class="border-t border-ink/15 px-8 py-5 bg-chain font-semibold">As many as you get</td></tr>
+        <tr><th scope="row" class="border-t border-ink/15 py-5 pe-6 text-start font-medium text-slate">Parts</th><td class="border-t border-ink/15 px-8 py-5 ">Full price</td><td class="border-t border-ink/15 px-8 py-5 ">10% off</td><td class="border-t border-ink/15 px-8 py-5 bg-chain font-semibold">20% off</td></tr>
+        <tr><th scope="row" class="border-t border-ink/15 py-5 pe-6 text-start font-medium text-slate">Turnaround</th><td class="border-t border-ink/15 px-8 py-5 ">By Friday</td><td class="border-t border-ink/15 px-8 py-5 ">By Friday</td><td class="border-t border-ink/15 px-8 py-5 bg-chain font-semibold">Next day</td></tr>
+        <tr><th scope="row" class="border-t border-ink/15 py-5 pe-6 text-start font-medium text-slate">Loan bike while we work</th><td class="border-t border-ink/15 px-8 py-5 ">₪40 a day</td><td class="border-t border-ink/15 px-8 py-5 ">₪20 a day</td><td class="border-t border-ink/15 px-8 py-5 bg-chain font-semibold">Included</td></tr>
+      </tbody>
+      <tfoot><tr><td></td>
+        <td class="px-8 pt-8 align-top"><a href="contact.html" class="inline-flex h-[60px] items-center rounded-xl border-2 border-petrol px-7 text-[18px] font-semibold text-petrol hover:bg-mist">Bring it in</a></td>
+        <td class="px-8 pt-8 align-top"><a href="contact.html" class="inline-flex h-[60px] items-center rounded-xl border-2 border-petrol px-7 text-[18px] font-semibold text-petrol hover:bg-mist">Start Season</a></td>
+        <td class="rounded-b-2xl bg-chain px-8 pb-10 pt-8"><a href="contact.html" class="ride "><svg class="roll" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 2.5v19M2.5 12h19M5.3 5.3l13.4 13.4M18.7 5.3L5.3 18.7" stroke-width="1.2"/></svg><span>Start Daily</span></a></td>
+      </tr></tfoot>
+    </table>
+  </section>
+
+  <section class="bg-mist py-24">
+    <div class="mx-auto grid w-[1240px] grid-cols-[380px_1fr] gap-20">
+      <div>
+        <h2 class="font-display text-[60px] font-bold leading-[0.95] tracking-tight">Single repairs</h2>
+        <p class="mt-5 text-[18px] leading-relaxed text-slate">Prices include the work and VAT. Parts are extra unless the line says otherwise.</p>
+      </div>
+      <ul class="columns-2 gap-16 text-[18px]">
+      <li class="flex items-baseline gap-3 py-3.5"><span>Puncture, tube included</span><span class="grow border-b-2 border-dotted border-petrol/40"></span><span class="font-semibold tabular-nums">₪45</span></li>
+      <li class="flex items-baseline gap-3 py-3.5"><span>Brake pads, pair</span><span class="grow border-b-2 border-dotted border-petrol/40"></span><span class="font-semibold tabular-nums">₪70</span></li>
+      <li class="flex items-baseline gap-3 py-3.5"><span>Brake cables, front and rear</span><span class="grow border-b-2 border-dotted border-petrol/40"></span><span class="font-semibold tabular-nums">₪110</span></li>
+      <li class="flex items-baseline gap-3 py-3.5"><span>Gear adjustment</span><span class="grow border-b-2 border-dotted border-petrol/40"></span><span class="font-semibold tabular-nums">₪60</span></li>
+      <li class="flex items-baseline gap-3 py-3.5"><span>Wheel truing</span><span class="grow border-b-2 border-dotted border-petrol/40"></span><span class="font-semibold tabular-nums">₪90</span></li>
+      <li class="flex items-baseline gap-3 py-3.5"><span>New spoke</span><span class="grow border-b-2 border-dotted border-petrol/40"></span><span class="font-semibold tabular-nums">₪35</span></li>
+      <li class="flex items-baseline gap-3 py-3.5"><span>Chain, fitted</span><span class="grow border-b-2 border-dotted border-petrol/40"></span><span class="font-semibold tabular-nums">₪140</span></li>
+      <li class="flex items-baseline gap-3 py-3.5"><span>Bottom bracket</span><span class="grow border-b-2 border-dotted border-petrol/40"></span><span class="font-semibold tabular-nums">₪220</span></li>
+      <li class="flex items-baseline gap-3 py-3.5"><span>Bar tape or grips</span><span class="grow border-b-2 border-dotted border-petrol/40"></span><span class="font-semibold tabular-nums">₪80</span></li>
+      <li class="flex items-baseline gap-3 py-3.5"><span>Tune-up</span><span class="grow border-b-2 border-dotted border-petrol/40"></span><span class="font-semibold tabular-nums">₪180</span></li>
+      <li class="flex items-baseline gap-3 py-3.5"><span>Child’s bike check</span><span class="grow border-b-2 border-dotted border-petrol/40"></span><span class="font-semibold tabular-nums">₪50</span></li>
+      <li class="flex items-baseline gap-3 py-3.5"><span>Full rebuild</span><span class="grow border-b-2 border-dotted border-petrol/40"></span><span class="font-semibold tabular-nums">from ₪650</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="mx-auto grid w-[1240px] grid-cols-[380px_1fr] gap-20 py-24">
+    <h2 class="font-display text-[60px] font-bold leading-[0.95] tracking-tight">Before you ask</h2>
+    <div class="border-b-2 border-petrol">
+      <details class="group border-t-2 border-petrol" open>
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-[21px] font-semibold">What if the repair costs more than you said?<span class="relative h-4 w-4 shrink-0 text-petrol before:absolute before:inset-x-0 before:top-[7px] before:h-[3px] before:bg-current after:absolute after:inset-y-0 after:left-[7px] after:w-[3px] after:bg-current after:transition-transform after:duration-300 group-open:after:rotate-90"></span></summary>
+        <p class="max-w-[62ch] pb-7 text-[18px] leading-relaxed text-slate">We call before we touch anything that is not on the quote. If you would rather not, you pay for what was agreed and take the bike home.</p>
+      </details>
+      <details class="group border-t-2 border-petrol">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-[21px] font-semibold">Do you fix electric bikes?<span class="relative h-4 w-4 shrink-0 text-petrol before:absolute before:inset-x-0 before:top-[7px] before:h-[3px] before:bg-current after:absolute after:inset-y-0 after:left-[7px] after:w-[3px] after:bg-current after:transition-transform after:duration-300 group-open:after:rotate-90"></span></summary>
+        <p class="max-w-[62ch] pb-7 text-[18px] leading-relaxed text-slate">Yes, everything that a normal bike has: brakes, wheels, gears and tyres. Motors and batteries go back to the maker.</p>
+      </details>
+      <details class="group border-t-2 border-petrol">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-[21px] font-semibold">Can I change plan during the year?<span class="relative h-4 w-4 shrink-0 text-petrol before:absolute before:inset-x-0 before:top-[7px] before:h-[3px] before:bg-current after:absolute after:inset-y-0 after:left-[7px] after:w-[3px] after:bg-current after:transition-transform after:duration-300 group-open:after:rotate-90"></span></summary>
+        <p class="max-w-[62ch] pb-7 text-[18px] leading-relaxed text-slate">Up at any time, and you pay only the difference. Down when the year ends.</p>
+      </details>
+      <details class="group border-t-2 border-petrol">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-[21px] font-semibold">Can I bring my own parts?<span class="relative h-4 w-4 shrink-0 text-petrol before:absolute before:inset-x-0 before:top-[7px] before:h-[3px] before:bg-current after:absolute after:inset-y-0 after:left-[7px] after:w-[3px] after:bg-current after:transition-transform after:duration-300 group-open:after:rotate-90"></span></summary>
+        <p class="max-w-[62ch] pb-7 text-[18px] leading-relaxed text-slate">You can. We charge the same for the work, but the part itself is not under our guarantee.</p>
+      </details>
+    </div>
+  </section>
+</main>
+<footer class="bg-petrol text-[17px] text-white">
+  <div class="mx-auto grid w-[1240px] grid-cols-[1fr_auto_auto_auto] gap-20 py-16">
+    <div><p class="logo inline-flex items-center gap-3 text-[30px] font-bold tracking-tight" dir="ltr"><svg viewBox="0 0 32 32" class="h-8 w-8" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="16" cy="16" r="13.5" stroke-width="3"/><path d="M16 3v26M4.700 9.500l22.600 13M27.300 9.500l-22.600 13" stroke-width="1.800"/><circle cx="16" cy="16" r="4.500" fill="currentColor" stroke="none"/></svg>Saltspoke</p></div>
+    <div><h2 class="font-semibold text-chain">Workshop</h2><p class="mt-2 leading-relaxed">12 Rope Street, Jaffa Port</p></div>
+    <div><h2 class="font-semibold text-chain">Open</h2><p class="mt-2 leading-relaxed">Sunday to Thursday 8:00–18:00<br>Friday 8:00–13:00</p></div>
+    <div><h2 class="font-semibold text-chain">Talk to us</h2><p class="mt-2 leading-relaxed">03-555-0142<br>hello@saltspoke.example</p></div>
+  </div>
+</footer>
+<script>
+  // The menu opens on a click and closes on Escape or a click anywhere else.
+  const toggle = document.getElementById('menu-button');
+  const menu = document.getElementById('menu');
+  const setOpen = (open) => {
+    toggle.setAttribute('aria-expanded', open);
+    menu.toggleAttribute('data-open', open);
+    menu.inert = !open;
+  };
+  toggle.addEventListener('click', (e) => { e.stopPropagation(); setOpen(toggle.getAttribute('aria-expanded') !== 'true'); });
+  document.addEventListener('click', (e) => { if (!menu.contains(e.target)) setOpen(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+</script>
+<script>
+  for (const input of document.querySelectorAll('input[name="bikes"]')) {
+    input.addEventListener('change', () => {
+      for (const el of document.querySelectorAll('[data-price]')) el.textContent = el.dataset[input.value];
+    });
+  }
+</script>
+</body>
+</html>

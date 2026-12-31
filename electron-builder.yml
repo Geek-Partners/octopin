@@ -1,0 +1,29 @@
+appId: partners.geek.octopin
+productName: Octopin
+directories: { output: release, buildResources: build }
+# The shell. On Linux that is all: everything else is in the Docker image.
+files: [package.json, dist/desktop/**, "!node_modules/**"]
+electronLanguages: [en]
+publish: null
+npmRebuild: false
+mac:
+  # The core as a folder of its own, not in the asar: launchd starts octopin-core. The Node core, dist/core/main.js with
+  # playwright-core, is the way back (see README), and both take tailwind.js, the UI and the samples from here.
+  extraResources:
+    - { from: rust/target/release/octopin-core, to: core/octopin-core }
+    - { from: dist/core, to: core/dist/core }
+    - { from: dist/ui, to: core/dist/ui }
+    - { from: samples, to: core/samples }
+    - { from: node_modules/playwright-core, to: core/node_modules/playwright-core }
+  target: [dir]
+  category: public.app-category.graphics-design
+  icon: build/icon.icns
+  # No Apple developer certificate. "-" seals the app for this Mac only, without which Apple silicon refuses to open it.
+  identity: "-"
+  hardenedRuntime: false
+linux:
+  target: AppImage
+  category: Development
+  icon: build/icons
+  artifactName: ${productName}-${version}-${arch}.${ext}
+  synopsis: Review web pages with pinned comments

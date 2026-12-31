@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Orders</title>
+  </head>
+  <body class="flex min-h-screen bg-slate-100 text-sm text-slate-800">
+    <aside class="w-56 bg-slate-900 p-6 text-slate-300">
+      <b class="text-lg text-white">Orchard</b>
+      <p class="mt-10 text-white">Orders</p><p class="mt-4">Harvest</p><p class="mt-4">Customers</p>
+    </aside>
+    <main class="flex-1 p-10">
+      <div class="flex items-center justify-between">
+        <h1 class="text-2xl font-semibold">Orders</h1>
+        <input id="search" placeholder="Search orders" class="rounded-lg border border-slate-300 bg-white px-4 py-2" />
+      </div>
+      <div class="mt-8 grid grid-cols-4 gap-4">
+        <div class="rounded-xl bg-white p-6"><p class="text-slate-500">New</p><p class="mt-2 text-3xl">24</p></div>
+        <div class="rounded-xl bg-white p-6"><p class="text-slate-500">Packed</p><p class="mt-2 text-3xl">61</p></div>
+        <div class="rounded-xl bg-white p-6"><p class="text-slate-500">On the way</p><p class="mt-2 text-3xl">18</p></div>
+        <div class="rounded-xl bg-white p-6"><p class="text-slate-500">Late</p><p class="mt-2 text-3xl text-red-600">2</p></div>
+      </div>
+      <table class="mt-6 w-full rounded-xl bg-white text-left"><tbody id="rows"></tbody></table>
+      <div class="mt-6 h-48 overflow-y-auto rounded-xl bg-white p-6" id="log"></div>
+    </main>
+    <script>
+      const list = (n, line) => Array.from({ length: n }, (_, i) => line(i)).join('');
+      rows.innerHTML = list(12, (i) => `<tr class="border-b border-slate-100"><td class="p-4">#${1040 + i}</td><td>Family box</td><td>${i % 3 ? 'Packed' : 'New'}</td><td class="pr-4 text-right">6 kg</td></tr>`);
+      log.innerHTML = list(30, (i) => `<p class="py-1">Box #${1040 + i} left the packing house</p>`);
+    </script>
+  </body>
+</html>

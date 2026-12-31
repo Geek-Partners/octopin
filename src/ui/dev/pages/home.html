@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Orchard</title>
+  </head>
+  <body class="bg-stone-50 text-stone-900">
+    <nav class="absolute inset-x-0 flex items-center justify-between px-20 py-8 font-medium">
+      <span class="font-serif text-2xl">Orchard</span>
+      <span class="flex gap-10"><a href="#visit">Visit</a><a href="pricing.html">Boxes</a><a href="#about">About</a></span>
+    </nav>
+    <!-- A full-screen section: it must stay one screen tall, however tall the frame is. -->
+    <header class="flex min-h-screen flex-col justify-center bg-lime-100 px-20">
+      <h1 class="max-w-4xl font-serif text-8xl leading-none">Fruit picked this morning</h1>
+      <p class="mt-8 max-w-xl text-2xl text-stone-600">A family orchard in the hills. Come and pick your own, or get a box at your door every Friday.</p>
+      <button id="order" class="mt-10 w-fit rounded-full bg-lime-900 px-8 py-4 text-lg text-white transition hover:scale-110 hover:bg-orange-700" onclick="this.textContent = 'Thank you'">Order a box</button>
+    </header>
+    <section id="visit" class="grid grid-cols-3 gap-8 px-20 py-24">
+      <article class="rounded-3xl bg-orange-200 p-10"><h2 class="font-serif text-4xl">Apricots</h2><p class="mt-40">May to June</p></article>
+      <article class="rounded-3xl bg-rose-200 p-10"><h2 class="font-serif text-4xl">Cherries</h2><p class="mt-40">June</p></article>
+      <article class="rounded-3xl bg-amber-200 p-10"><h2 class="font-serif text-4xl">Apples</h2><p class="mt-40">September to November</p></article>
+    </section>
+    <section id="about" class="bg-stone-900 px-20 py-32 text-stone-50">
+      <p class="max-w-4xl font-serif text-5xl leading-tight">Four generations, eleven hectares and no cold storage. What we pick is what you get.</p>
+    </section>
+    <footer class="flex justify-between px-20 py-12 text-stone-500"><span>Orchard, Upper Galilee</span><span>Open Friday and Saturday</span></footer>
+  </body>
+</html>

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saltspoke, bicycle workshop in Jaffa Port</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+  @theme {
+    --color-petrol: #0d4745;
+    --color-ink: #16211f;
+    --color-slate: #4c5f5b;
+    --color-mist: #e4eeeb;
+    --color-chain: #ffcb2e;
+    --color-lamp: #e5432d;
+    --font-sans: "Avenir Next", Avenir, Inter, "Noto Sans", system-ui, sans-serif;
+    --font-display: "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", sans-serif;
+  }
+  .logo { font-family: "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", sans-serif }
+  h1, h2, h3 { text-wrap: balance }
+  p { text-wrap: pretty }
+  a, button, summary, input, textarea, select { outline-offset: 3px }
+  :focus-visible { outline: 3px solid var(--color-lamp) }
+
+  /* The wheel rolls to the other end of the button, and the words make room for it. */
+  .ride { position: relative; display: inline-flex; align-items: center; height: 60px; padding-inline: 66px 30px;
+    border-radius: 12px; background: var(--color-petrol); color: white; font-weight: 600; font-size: 18px;
+    overflow: hidden; cursor: pointer; transition: background 0.4s }
+  .ride .roll { position: absolute; inset-inline-start: 18px; width: 32px; height: 32px; color: var(--color-chain);
+    transition: inset-inline-start 0.7s cubic-bezier(0.6, 0, 0.2, 1), rotate 0.7s cubic-bezier(0.6, 0, 0.2, 1) }
+  .ride span { transition: translate 0.7s cubic-bezier(0.6, 0, 0.2, 1) }
+  .ride:hover { background: #0a3836 }
+  .ride:hover .roll { inset-inline-start: calc(100% - 50px); rotate: 540deg }
+  .ride:hover span { translate: -38px }
+  [dir="rtl"] .ride:hover .roll { rotate: -540deg }
+  [dir="rtl"] .ride:hover span { translate: 38px }
+  .ride:active { scale: 0.98 }
+  .wheel { transform-box: fill-box; transform-origin: center; animation: spin 6s linear infinite }
+  @keyframes spin { to { rotate: 1turn } }
+  .bars i { display: block; height: 3px; width: 26px; border-radius: 2px; background: currentColor; transition: translate 0.3s, rotate 0.3s }
+  [aria-expanded="true"] .bars i:first-child { translate: 0 5px; rotate: 45deg }
+  [aria-expanded="true"] .bars i:last-child { translate: 0 -4px; rotate: -45deg }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important } }
+</style>
+</head>
+<body class="bg-white font-sans text-ink antialiased">
+<header class="relative z-10 bg-white">
+  <div class="flex h-[68px] items-center justify-between px-5">
+    <a href="home-mobile.html" class="flex items-center gap-2.5 logo text-[26px] font-bold tracking-tight text-petrol"><svg viewBox="0 0 32 32" class="h-8 w-8" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="16" cy="16" r="13.5" stroke-width="3"/><path d="M16 3v26M4.700 9.500l22.600 13M27.300 9.500l-22.600 13" stroke-width="1.800"/><circle cx="16" cy="16" r="4.500" fill="currentColor" stroke="none"/></svg>Saltspoke</a>
+    <button id="menu-button" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu" class="-me-2 grid h-11 w-11 cursor-pointer place-items-center text-petrol"><span class="bars grid gap-[6px]"><i></i><i></i></span></button>
+  </div>
+  <div id="menu" inert class="invisible absolute inset-x-0 top-full h-[600px] -translate-y-3 bg-petrol px-5 pt-4 text-white opacity-0 transition-all duration-300 data-open:visible data-open:translate-y-0 data-open:opacity-100">
+    <nav>
+      <a href="pricing.html" class="flex items-center justify-between border-t border-white/20 py-5 font-display text-[34px] font-bold">Services</a>
+      <a href="product.html" class="flex items-center justify-between border-t border-white/20 py-5 font-display text-[34px] font-bold">Bikes</a>
+      <a href="pricing.html" class="flex items-center justify-between border-t border-white/20 py-5 font-display text-[34px] font-bold">Plans</a>
+      <a href="contact.html" class="flex items-center justify-between border-t border-white/20 py-5 font-display text-[34px] font-bold">The workshop</a>
+    </nav>
+    <p class="border-t border-white/20 pt-6 text-[17px] leading-relaxed">12 Rope Street, Jaffa Port<br><a href="tel:035550142" class="font-semibold text-chain">03-555-0142</a></p>
+  </div>
+</header>
+<main>
+  <section class="relative h-[640px] overflow-hidden bg-chain px-5 pt-9">
+    <h1 class="font-display text-[84px] font-bold leading-[0.86] tracking-[-0.03em] text-petrol">Fixed<br>by Friday</h1>
+    <p class="mt-5 text-[17px] leading-relaxed">Leave your bike at our workshop in Jaffa Port by Tuesday evening. It goes home tuned, straight and clean before the weekend.</p>
+    <div class="mt-6"><a href="contact.html" class="ride "><svg class="roll" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 2.5v19M2.5 12h19M5.3 5.3l13.4 13.4M18.7 5.3L5.3 18.7" stroke-width="1.2"/></svg><span>Book a repair</span></a></div>
+    <div class="absolute inset-x-0 bottom-0 h-[34px] bg-petrol"></div>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="20 70 680 372" class="absolute bottom-[31px] left-1/2 w-[340px] -translate-x-1/2" role="img" aria-label="A green city bicycle standing on the quay">
+  <g class="wheel"><circle cx="165" cy="310" r="118" fill="none" stroke="#16211f" stroke-width="11"/><circle cx="165" cy="310" r="109" fill="none" stroke="#c9d3d0" stroke-width="5"/><path d="M165 310L274 310M165 310L267 347M165 310L248 380M165 310L220 404M165 310L184 417M165 310L146 417M165 310L111 404M165 310L82 380M165 310L63 347M165 310L56 310M165 310L63 273M165 310L82 240M165 310L110 216M165 310L146 203M165 310L184 203M165 310L219 216M165 310L248 240M165 310L267 273" stroke="#8fa09c" stroke-width="1.5"/><circle cx="165" cy="310" r="9" fill="#5d6e6a"/></g><g class="wheel"><circle cx="560" cy="310" r="118" fill="none" stroke="#16211f" stroke-width="11"/><circle cx="560" cy="310" r="109" fill="none" stroke="#c9d3d0" stroke-width="5"/><path d="M560 310L669 310M560 310L662 347M560 310L643 380M560 310L614 404M560 310L579 417M560 310L541 417M560 310L506 404M560 310L477 380M560 310L458 347M560 310L451 310M560 310L458 273M560 310L477 240M560 310L505 216M560 310L541 203M560 310L579 203M560 310L614 216M560 310L643 240M560 310L662 273" stroke="#8fa09c" stroke-width="1.5"/><circle cx="560" cy="310" r="9" fill="#5d6e6a"/></g><path d="M36 328A130 130 0 0 1 267 230" stroke="#0d4745" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M480 208A130 130 0 0 1 682 266" stroke="#0d4745" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M96 168H238M112 168L160 306M238 168L276 152" stroke="#5d6e6a" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M325 325L300 372" stroke="#5d6e6a" stroke-width="8" stroke-linecap="round"/><rect x="280" y="368" width="38" height="10" rx="4" fill="#16211f"/>
+  <path d="M325 294L165 297M325 356L165 323" stroke="#3a4a47" stroke-width="4" stroke-dasharray="5 2"/>
+  <g stroke="#0d4745" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="9"><path d="M325 325L165 310L286 186"/></g>
+  <g class="frame" stroke="#0d4745" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="15"><path d="M325 325L283 166"/><path d="M286 180L503 158"/><path d="M512 190L325 325"/><path d="M499 146L513 194"/></g>
+  <path d="M513 194C522 246 536 286 560 310" stroke="#0d4745" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="11"/>
+  <path d="M283 168L273 128" stroke="#9aa9a5" stroke-width="9" stroke-linecap="round"/>
+  <path d="M226 112C238 102 262 110 292 110C312 110 326 112 326 118C326 125 306 126 290 128C270 131 252 140 238 136C224 132 218 120 226 112Z" fill="#8a4b2a"/>
+  <path d="M500 150L494 112L518 104" stroke="#9aa9a5" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M518 104C500 88 468 92 436 106" stroke="#9aa9a5" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M464 96L434 107" stroke="#8a4b2a" stroke-width="14" stroke-linecap="round"/><path d="M524 170h16" stroke="#9aa9a5" stroke-width="6"/><path d="M538 156h16a14 14 0 0 1 0 28h-16z" fill="#e8eeec" stroke="#5d6e6a" stroke-width="3"/><rect x="28" y="276" width="10" height="20" rx="4" fill="#e5432d"/>
+  <circle cx="325" cy="325" r="31" fill="none" stroke="#3a4a47" stroke-width="6"/><circle cx="325" cy="325" r="17" fill="none" stroke="#9aa9a5" stroke-width="4"/><circle cx="165" cy="310" r="14" fill="#3a4a47"/>
+  <path d="M325 325L356 378" stroke="#9aa9a5" stroke-width="9" stroke-linecap="round"/><circle cx="325" cy="325" r="7" fill="#16211f"/><rect x="338" y="374" width="42" height="11" rx="4" fill="#16211f"/>
+</svg>
+  </section>
+  <section class="bg-petrol px-5 pb-14 pt-6 text-white">
+    <h2 class="font-display text-[38px] font-bold leading-none">On the stand today</h2>
+    <ul class="mt-6">
+    <li class="grid grid-cols-[1fr_auto] gap-x-4 border-t border-white/20 py-4"><span class="font-semibold">City bike, blue</span><span class="font-semibold text-chain">Ready 16:00</span><span class="text-[15px] text-white/80">New brake cables</span></li>
+    <li class="grid grid-cols-[1fr_auto] gap-x-4 border-t border-white/20 py-4"><span class="font-semibold">Cargo bike</span><span class="font-semibold ">On the stand</span><span class="text-[15px] text-white/80">Rear wheel, two spokes</span></li>
+    <li class="grid grid-cols-[1fr_auto] gap-x-4 border-t border-white/20 py-4"><span class="font-semibold">Folding bike</span><span class="font-semibold text-chain">Ready 14:30</span><span class="text-[15px] text-white/80">Puncture and a wash</span></li>
+    <li class="grid grid-cols-[1fr_auto] gap-x-4 border-t border-white/20 py-4"><span class="font-semibold">Child’s bike, 20 inch</span><span class="font-semibold ">Next in line</span><span class="text-[15px] text-white/80">Stabilisers off, saddle up</span></li>
+    </ul>
+  </section>
+  <section class="px-5 py-16">
+    <h2 class="font-display text-[44px] font-bold leading-[0.95] tracking-tight">Three jobs that cure most bikes</h2>
+    <ul class="mt-8 border-b-2 border-petrol">
+    <li class="border-t-2 border-petrol py-6">
+      <div class="flex items-baseline justify-between gap-4"><h3 class="font-display text-[28px] font-bold leading-none">Tune-up</h3><p class="text-[17px] font-semibold">₪180</p></div>
+      <p class="mt-3 text-[16px] leading-relaxed text-slate">Gears set, brakes bedded in, every bolt checked, and a proper wash. Most bikes need one a year, or two if you ride by the sea.</p>
+    </li>
+    <li class="border-t-2 border-petrol py-6">
+      <div class="flex items-baseline justify-between gap-4"><h3 class="font-display text-[28px] font-bold leading-none">Wheel truing</h3><p class="text-[17px] font-semibold">₪90 a wheel</p></div>
+      <p class="mt-3 text-[16px] leading-relaxed text-slate">If the rim rubs the brake once every turn, the wheel is out. We bring it back to within half a millimetre while you drink a coffee.</p>
+    </li>
+    <li class="border-t-2 border-petrol py-6">
+      <div class="flex items-baseline justify-between gap-4"><h3 class="font-display text-[28px] font-bold leading-none">Full rebuild</h3><p class="text-[17px] font-semibold">from ₪650</p></div>
+      <p class="mt-3 text-[16px] leading-relaxed text-slate">Stripped to the bare frame, cleaned, greased and put back together with new cables, chain and pads. Allow one week.</p>
+    </li>
+    </ul>
+  </section>
+  <section class="pb-16">
+    <h2 class="px-5 font-display text-[44px] font-bold leading-[0.95] tracking-tight">Old frames, rebuilt here</h2>
+    <div class="mt-7 flex snap-x scroll-px-5 gap-4 overflow-x-auto px-5 pb-3">
+    <a href="product.html" class="w-[270px] shrink-0 snap-start">
+      <div class="flex h-[200px] items-end rounded-2xl bg-mist px-5 pb-6"><img src="../assets/bike-nili.svg" alt="Nili, a refurbished bicycle" class="w-full"></div>
+      <div class="mt-3 flex items-baseline justify-between"><h3 class="font-display text-[24px] font-bold">Nili</h3><p class="font-semibold">₪1,450</p></div>
+      <p class="text-[15px] text-slate">Three speeds, steel frame, 54 cm</p>
+    </a>
+    <a href="product.html" class="w-[270px] shrink-0 snap-start">
+      <div class="flex h-[200px] items-end rounded-2xl bg-mist px-5 pb-6"><img src="../assets/bike-gal.svg" alt="Gal, a refurbished bicycle" class="w-full"></div>
+      <div class="mt-3 flex items-baseline justify-between"><h3 class="font-display text-[24px] font-bold">Gal</h3><p class="font-semibold">₪1,280</p></div>
+      <p class="text-[15px] text-slate">Low step, basket, one size</p>
+    </a>
+    <a href="product.html" class="w-[270px] shrink-0 snap-start">
+      <div class="flex h-[200px] items-end rounded-2xl bg-mist px-5 pb-6"><img src="../assets/bike-rotem.svg" alt="Rotem, a refurbished bicycle" class="w-full"></div>
+      <div class="mt-3 flex items-baseline justify-between"><h3 class="font-display text-[24px] font-bold">Rotem</h3><p class="font-semibold">₪1,900</p></div>
+      <p class="text-[15px] text-slate">Eight speeds, light, 56 cm</p>
+    </a>
+    </div>
+  </section>
+</main>
+<footer class="bg-petrol px-5 py-12 text-[17px] leading-relaxed text-white">
+  <p class="flex items-center gap-2.5 logo text-[26px] font-bold"><svg viewBox="0 0 32 32" class="h-8 w-8" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="16" cy="16" r="13.5" stroke-width="3"/><path d="M16 3v26M4.700 9.500l22.600 13M27.300 9.500l-22.600 13" stroke-width="1.800"/><circle cx="16" cy="16" r="4.500" fill="currentColor" stroke="none"/></svg>Saltspoke</p>
+  <p class="mt-6">12 Rope Street, Jaffa Port</p>
+  <p>Sunday to Thursday 8:00–18:00<br>Friday 8:00–13:00</p>
+  <p class="mt-4 font-semibold text-chain">03-555-0142</p>
+</footer>
+<script>
+  // The menu opens on a click and closes on Escape or a click anywhere else.
+  const toggle = document.getElementById('menu-button');
+  const menu = document.getElementById('menu');
+  const setOpen = (open) => {
+    toggle.setAttribute('aria-expanded', open);
+    menu.toggleAttribute('data-open', open);
+    menu.inert = !open;
+  };
+  toggle.addEventListener('click', (e) => { e.stopPropagation(); setOpen(toggle.getAttribute('aria-expanded') !== 'true'); });
+  document.addEventListener('click', (e) => { if (!menu.contains(e.target)) setOpen(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+</script>
+</body>
+</html>

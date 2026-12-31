@@ -1,0 +1,36 @@
+{
+  "id": "demo-project",
+  "name": "Saltspoke (sample)",
+  "pages": {
+    "home": {
+      "name": "Home",
+      "x": 0,
+      "y": 0,
+      "width": 1440
+    },
+    "home-mobile": {
+      "name": "Home, mobile",
+      "x": 1560,
+      "y": 0,
+      "width": 390
+    },
+    "pricing": {
+      "name": "Pricing",
+      "x": 2070,
+      "y": 0,
+      "width": 1440
+    },
+    "product": {
+      "name": "Product",
+      "x": 3630,
+      "y": 0,
+      "width": 1440
+    },
+    "contact": {
+      "name": "Contact (Hebrew)",
+      "x": 5190,
+      "y": 0,
+      "width": 1440
+    }
+  }
+}

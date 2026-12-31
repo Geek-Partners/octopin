@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Boxes</title>
+  </head>
+  <body class="bg-white px-20 py-24 text-stone-900">
+    <h1 class="text-center font-serif text-7xl">Pick your box</h1>
+    <p class="mt-6 text-center text-xl text-stone-500">Every box can be paused or changed until Wednesday night.</p>
+    <div class="mx-auto mt-20 grid max-w-6xl grid-cols-3 items-center gap-6">
+      <div class="rounded-2xl border border-stone-200 p-10">
+        <h2 class="text-2xl font-semibold">Small</h2>
+        <p class="mt-4 text-5xl">3 kg</p>
+        <ul class="mt-8 space-y-3 text-stone-600"><li>One or two people</li><li>Two kinds of fruit</li></ul>
+        <button class="mt-10 w-full rounded-lg py-3 border border-stone-300">Choose</button>
+      </div>
+      <div class="rounded-2xl border border-stone-200 bg-lime-50 p-10">
+        <h2 class="text-2xl font-semibold">Family</h2>
+        <p class="mt-4 text-5xl">6 kg</p>
+        <ul class="mt-8 space-y-3 text-stone-600"><li>Three to five people</li><li>Four kinds of fruit</li><li>A jar of jam</li></ul>
+        <button class="mt-10 w-full rounded-lg py-3 bg-lime-900 text-white">Choose</button>
+      </div>
+      <div class="rounded-2xl border border-stone-200 p-10">
+        <h2 class="text-2xl font-semibold">Office</h2>
+        <p class="mt-4 text-5xl">15 kg</p>
+        <ul class="mt-8 space-y-3 text-stone-600"><li>Up to thirty people</li><li>Washed and ready</li></ul>
+        <button class="mt-10 w-full rounded-lg py-3 border border-stone-300">Choose</button>
+      </div>
+    </div>
+    <h2 class="mt-32 font-serif text-4xl">Questions</h2>
+    <details class="mt-8 border-t border-stone-200 py-6" open><summary class="text-xl">Where do you deliver?</summary><p class="mt-4 text-stone-600">Everywhere between Metula and Beer Sheva.</p></details>
+    <details class="border-y border-stone-200 py-6"><summary class="text-xl">What if I am not home?</summary><p class="mt-4 text-stone-600">Tell us where to leave the box.</p></details>
+  </body>
+</html>

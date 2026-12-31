@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nili, a refurbished city bike, Saltspoke</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+  @theme {
+    --color-petrol: #0d4745;
+    --color-ink: #16211f;
+    --color-slate: #4c5f5b;
+    --color-mist: #e4eeeb;
+    --color-chain: #ffcb2e;
+    --color-lamp: #e5432d;
+    --font-sans: "Avenir Next", Avenir, Inter, "Noto Sans", system-ui, sans-serif;
+    --font-display: "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", sans-serif;
+  }
+  .logo { font-family: "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", sans-serif }
+  h1, h2, h3 { text-wrap: balance }
+  p { text-wrap: pretty }
+  a, button, summary, input, textarea, select { outline-offset: 3px }
+  :focus-visible { outline: 3px solid var(--color-lamp) }
+
+  /* The wheel rolls to the other end of the button, and the words make room for it. */
+  .ride { position: relative; display: inline-flex; align-items: center; height: 60px; padding-inline: 66px 30px;
+    border-radius: 12px; background: var(--color-petrol); color: white; font-weight: 600; font-size: 18px;
+    overflow: hidden; cursor: pointer; transition: background 0.4s }
+  .ride .roll { position: absolute; inset-inline-start: 18px; width: 32px; height: 32px; color: var(--color-chain);
+    transition: inset-inline-start 0.7s cubic-bezier(0.6, 0, 0.2, 1), rotate 0.7s cubic-bezier(0.6, 0, 0.2, 1) }
+  .ride span { transition: translate 0.7s cubic-bezier(0.6, 0, 0.2, 1) }
+  .ride:hover { background: #0a3836 }
+  .ride:hover .roll { inset-inline-start: calc(100% - 50px); rotate: 540deg }
+  .ride:hover span { translate: -38px }
+  [dir="rtl"] .ride:hover .roll { rotate: -540deg }
+  [dir="rtl"] .ride:hover span { translate: 38px }
+  .ride:active { scale: 0.98 }
+  .stage { --frame: #0d4745 }
+  .stage svg * { transition: stroke 0.5s }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important } }
+</style>
+</head>
+<body class="bg-white font-sans text-ink antialiased">
+<header class="relative z-10 bg-white">
+  <div class="mx-auto flex h-[88px] w-[1240px] items-center gap-10 text-[17px] font-medium">
+    <a href="home.html" class="flex items-center gap-3 logo text-[30px] font-bold tracking-tight text-petrol" dir="ltr"><svg viewBox="0 0 32 32" class="h-8 w-8" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="16" cy="16" r="13.5" stroke-width="3"/><path d="M16 3v26M4.700 9.500l22.600 13M27.300 9.500l-22.600 13" stroke-width="1.800"/><circle cx="16" cy="16" r="4.500" fill="currentColor" stroke="none"/></svg>Saltspoke</a>
+    <nav class="flex items-center gap-9 ms-auto">
+      <div class="relative">
+        <button id="menu-button" type="button" aria-expanded="false" aria-controls="menu" class="group flex cursor-pointer items-center gap-2 py-2">
+          Services
+          <svg viewBox="0 0 12 8" class="h-2 w-3 transition-transform duration-300 group-aria-expanded:rotate-180" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m1 1.5 5 5 5-5"/></svg>
+        </button>
+        <div id="menu" inert class="invisible absolute start-[-16px] top-full mt-4 w-[380px] -translate-y-2 rounded-2xl bg-white p-2 opacity-0 shadow-[0_24px_60px_-12px_rgb(13_71_69/0.35)] transition-all duration-300 data-open:visible data-open:translate-y-0 data-open:opacity-100">
+          <a href="pricing.html" class="grid grid-cols-[1fr_auto] gap-x-6 rounded-lg px-4 py-3 hover:bg-mist">
+            <span class="font-semibold">Tune-up</span><span class="tabular-nums font-semibold">₪180</span>
+            <span class="text-[15px] text-slate">Gears, brakes, bolts and a wash</span>
+          </a>
+          <a href="pricing.html" class="grid grid-cols-[1fr_auto] gap-x-6 rounded-lg px-4 py-3 hover:bg-mist">
+            <span class="font-semibold">Wheel truing</span><span class="tabular-nums font-semibold">₪90</span>
+            <span class="text-[15px] text-slate">Straight again, per wheel</span>
+          </a>
+          <a href="pricing.html" class="grid grid-cols-[1fr_auto] gap-x-6 rounded-lg px-4 py-3 hover:bg-mist">
+            <span class="font-semibold">Puncture</span><span class="tabular-nums font-semibold">₪45</span>
+            <span class="text-[15px] text-slate">While you wait</span>
+          </a>
+          <a href="pricing.html" class="grid grid-cols-[1fr_auto] gap-x-6 rounded-lg px-4 py-3 hover:bg-mist">
+            <span class="font-semibold">Full rebuild</span><span class="tabular-nums font-semibold">from ₪650</span>
+            <span class="text-[15px] text-slate">Stripped to the frame and back</span>
+          </a>
+          <a href="pricing.html" class="mt-1 block rounded-lg bg-petrol px-4 py-3 font-semibold text-white">Every repair and its price</a>
+        </div>
+      </div>
+      <a href="product.html" aria-current="page" class="underline decoration-chain decoration-4 underline-offset-8">Bikes</a>
+      <a href="pricing.html" class="hover:underline decoration-2 underline-offset-8">Plans</a>
+      <a href="contact.html" class="hover:underline decoration-2 underline-offset-8">The workshop</a>
+    </nav>
+    <a href="contact.html" lang="he" class="border-s-2 border-mist ps-9 text-slate hover:text-ink">עברית</a>
+  </div>
+</header>
+<main>
+  <section class="mx-auto grid w-[1240px] grid-cols-[760px_1fr] gap-16 pb-24 pt-8">
+    <div class="stage flex h-[640px] items-center rounded-3xl bg-mist px-12" id="stage">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="20 70 680 372" class="w-full" role="img" aria-label="Nili, a city bicycle, with five numbered parts">
+  <g class="wheel"><circle cx="165" cy="310" r="118" fill="none" stroke="#16211f" stroke-width="11"/><circle cx="165" cy="310" r="109" fill="none" stroke="#c9d3d0" stroke-width="5"/><path d="M165 310L274 310M165 310L267 347M165 310L248 380M165 310L220 404M165 310L184 417M165 310L146 417M165 310L111 404M165 310L82 380M165 310L63 347M165 310L56 310M165 310L63 273M165 310L82 240M165 310L110 216M165 310L146 203M165 310L184 203M165 310L219 216M165 310L248 240M165 310L267 273" stroke="#8fa09c" stroke-width="1.5"/><circle cx="165" cy="310" r="9" fill="#5d6e6a"/></g><g class="wheel"><circle cx="560" cy="310" r="118" fill="none" stroke="#16211f" stroke-width="11"/><circle cx="560" cy="310" r="109" fill="none" stroke="#c9d3d0" stroke-width="5"/><path d="M560 310L669 310M560 310L662 347M560 310L643 380M560 310L614 404M560 310L579 417M560 310L541 417M560 310L506 404M560 310L477 380M560 310L458 347M560 310L451 310M560 310L458 273M560 310L477 240M560 310L505 216M560 310L541 203M560 310L579 203M560 310L614 216M560 310L643 240M560 310L662 273" stroke="#8fa09c" stroke-width="1.5"/><circle cx="560" cy="310" r="9" fill="#5d6e6a"/></g><path d="M36 328A130 130 0 0 1 267 230" stroke="var(--frame)" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M480 208A130 130 0 0 1 682 266" stroke="var(--frame)" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M96 168H238M112 168L160 306M238 168L276 152" stroke="#5d6e6a" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M325 325L300 372" stroke="#5d6e6a" stroke-width="8" stroke-linecap="round"/><rect x="280" y="368" width="38" height="10" rx="4" fill="#16211f"/>
+  <path d="M325 294L165 297M325 356L165 323" stroke="#3a4a47" stroke-width="4" stroke-dasharray="5 2"/>
+  <g stroke="var(--frame)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="9"><path d="M325 325L165 310L286 186"/></g>
+  <g class="frame" stroke="var(--frame)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="15"><path d="M325 325L283 166"/><path d="M286 180L503 158"/><path d="M512 190L325 325"/><path d="M499 146L513 194"/></g>
+  <path d="M513 194C522 246 536 286 560 310" stroke="var(--frame)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="11"/>
+  <path d="M283 168L273 128" stroke="#9aa9a5" stroke-width="9" stroke-linecap="round"/>
+  <path d="M226 112C238 102 262 110 292 110C312 110 326 112 326 118C326 125 306 126 290 128C270 131 252 140 238 136C224 132 218 120 226 112Z" fill="#8a4b2a"/>
+  <path d="M500 150L494 112L518 104" stroke="#9aa9a5" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M518 104C500 88 468 92 436 106" stroke="#9aa9a5" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M464 96L434 107" stroke="#8a4b2a" stroke-width="14" stroke-linecap="round"/><path d="M524 170h16" stroke="#9aa9a5" stroke-width="6"/><path d="M538 156h16a14 14 0 0 1 0 28h-16z" fill="#e8eeec" stroke="#5d6e6a" stroke-width="3"/><rect x="28" y="276" width="10" height="20" rx="4" fill="#e5432d"/>
+  <circle cx="325" cy="325" r="31" fill="none" stroke="#3a4a47" stroke-width="6"/><circle cx="325" cy="325" r="17" fill="none" stroke="#9aa9a5" stroke-width="4"/><circle cx="165" cy="310" r="14" fill="#3a4a47"/>
+  <path d="M325 325L356 378" stroke="#9aa9a5" stroke-width="9" stroke-linecap="round"/><circle cx="325" cy="325" r="7" fill="#16211f"/><rect x="338" y="374" width="42" height="11" rx="4" fill="#16211f"/><g><circle cx="273" cy="90" r="17" fill="#ffcb2e" stroke="#fff" stroke-width="3"/><text x="273" y="96" text-anchor="middle" font-size="17" font-weight="700" fill="#16211f">1</text></g><g><circle cx="325" cy="325" r="17" fill="#ffcb2e" stroke="#fff" stroke-width="3"/><text x="325" y="331" text-anchor="middle" font-size="17" font-weight="700" fill="#16211f">2</text></g><g><circle cx="165" cy="310" r="17" fill="#ffcb2e" stroke="#fff" stroke-width="3"/><text x="165" y="316" text-anchor="middle" font-size="17" font-weight="700" fill="#16211f">3</text></g><g><circle cx="449" cy="134" r="17" fill="#ffcb2e" stroke="#fff" stroke-width="3"/><text x="449" y="140" text-anchor="middle" font-size="17" font-weight="700" fill="#16211f">4</text></g><g><circle cx="560" cy="310" r="17" fill="#ffcb2e" stroke="#fff" stroke-width="3"/><text x="560" y="316" text-anchor="middle" font-size="17" font-weight="700" fill="#16211f">5</text></g>
+</svg>
+    </div>
+    <div class="pt-4">
+      <h1 class="font-display text-[104px] font-bold leading-[0.86] tracking-[-0.03em] text-petrol">Nili</h1>
+      <p class="mt-5 text-[19px] leading-relaxed text-slate">A steel city bike from the eighties, stripped, repainted and rebuilt in our shop. Three speeds, which in Tel Aviv is two more than you need.</p>
+      <p class="mt-7 font-display text-[48px] font-bold leading-none tabular-nums">₪1,450</p>
+      <fieldset class="mt-8">
+        <legend class="text-[17px] font-semibold">Frame colour: <span id="colour" class="font-normal text-slate">Petrol</span></legend>
+        <div class="mt-4 flex gap-5 ps-1">
+          <label class="cursor-pointer"><input type="radio" name="colour" value="#0d4745" data-name="Petrol" class="peer sr-only" checked><span class="block h-12 w-12 rounded-full ring-2 ring-transparent ring-offset-4 transition peer-checked:ring-ink peer-focus-visible:ring-lamp" style="background:#0d4745"></span><span class="sr-only">Petrol</span></label>
+          <label class="cursor-pointer"><input type="radio" name="colour" value="#c8371f" data-name="Tail-lamp red" class="peer sr-only"><span class="block h-12 w-12 rounded-full ring-2 ring-transparent ring-offset-4 transition peer-checked:ring-ink peer-focus-visible:ring-lamp" style="background:#c8371f"></span><span class="sr-only">Tail-lamp red</span></label>
+          <label class="cursor-pointer"><input type="radio" name="colour" value="#3c5f8f" data-name="Harbour blue" class="peer sr-only"><span class="block h-12 w-12 rounded-full ring-2 ring-transparent ring-offset-4 transition peer-checked:ring-ink peer-focus-visible:ring-lamp" style="background:#3c5f8f"></span><span class="sr-only">Harbour blue</span></label>
+          <label class="cursor-pointer"><input type="radio" name="colour" value="#e2d3ae" data-name="Cream" class="peer sr-only"><span class="block h-12 w-12 rounded-full ring-2 ring-transparent ring-offset-4 transition peer-checked:ring-ink peer-focus-visible:ring-lamp" style="background:#e2d3ae"></span><span class="sr-only">Cream</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="mt-8">
+        <legend class="text-[17px] font-semibold">Frame size</legend>
+        <div class="mt-3 flex gap-3"><label class="cursor-pointer"><input type="radio" name="size" class="peer sr-only"><span class="grid h-13 w-20 place-items-center rounded-lg border-2 border-ink/20 text-[17px] font-semibold transition peer-checked:border-petrol peer-checked:bg-petrol peer-checked:text-white peer-disabled:cursor-not-allowed peer-disabled:text-ink/40 peer-disabled:line-through peer-focus-visible:outline-3 peer-focus-visible:outline-lamp">50 cm</span></label><label class="cursor-pointer"><input type="radio" name="size" class="peer sr-only" checked><span class="grid h-13 w-20 place-items-center rounded-lg border-2 border-ink/20 text-[17px] font-semibold transition peer-checked:border-petrol peer-checked:bg-petrol peer-checked:text-white peer-disabled:cursor-not-allowed peer-disabled:text-ink/40 peer-disabled:line-through peer-focus-visible:outline-3 peer-focus-visible:outline-lamp">54 cm</span></label><label class="cursor-pointer"><input type="radio" name="size" class="peer sr-only" disabled><span class="grid h-13 w-20 place-items-center rounded-lg border-2 border-ink/20 text-[17px] font-semibold transition peer-checked:border-petrol peer-checked:bg-petrol peer-checked:text-white peer-disabled:cursor-not-allowed peer-disabled:text-ink/40 peer-disabled:line-through peer-focus-visible:outline-3 peer-focus-visible:outline-lamp">58 cm</span></label></div>
+        <p class="mt-3 text-[16px] text-slate">The 54 fits most people between 165 and 180 cm.</p>
+      </fieldset>
+      <div class="mt-8"><a href="contact.html" class="ride "><svg class="roll" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 2.5v19M2.5 12h19M5.3 5.3l13.4 13.4M18.7 5.3L5.3 18.7" stroke-width="1.2"/></svg><span>Reserve a test ride</span></a></div>
+    </div>
+  </section>
+
+  <section class="mx-auto grid w-[1240px] grid-cols-2 gap-20 border-t-2 border-petrol py-20">
+    <div>
+      <h2 class="font-display text-[56px] font-bold leading-[0.95] tracking-tight">What we changed</h2>
+      <p class="mt-5 max-w-[42ch] text-[18px] leading-relaxed text-slate">The numbers match the drawing above. Everything else on the bike is original, cleaned and checked.</p>
+      <dl class="mt-12 grid grid-cols-2 gap-x-10 gap-y-7 rounded-2xl bg-mist p-9 text-[17px]">
+        <div><dt class="text-slate">Weight</dt><dd class="mt-1 text-[21px] font-semibold">14.2 kg</dd></div>
+        <div><dt class="text-slate">Wheels</dt><dd class="mt-1 text-[21px] font-semibold">28 inch</dd></div>
+        <div><dt class="text-slate">Brakes</dt><dd class="mt-1 text-[21px] font-semibold">Rim, front and rear</dd></div>
+        <div><dt class="text-slate">Repairs included</dt><dd class="mt-1 text-[21px] font-semibold">One year</dd></div>
+      </dl>
+    </div>
+    <ol class="border-b border-ink/15">
+      <li class="grid grid-cols-[44px_1fr] border-t border-ink/15 py-5"><span class="grid h-8 w-8 place-items-center rounded-full bg-chain text-[16px] font-bold">1</span><div><h3 class="text-[19px] font-semibold">Saddle</h3><p class="mt-1 text-[17px] text-slate">Leather, broken in by us for a month</p></div></li>
+      <li class="grid grid-cols-[44px_1fr] border-t border-ink/15 py-5"><span class="grid h-8 w-8 place-items-center rounded-full bg-chain text-[16px] font-bold">2</span><div><h3 class="text-[19px] font-semibold">Bottom bracket</h3><p class="mt-1 text-[17px] text-slate">Sealed, so the salt stays out</p></div></li>
+      <li class="grid grid-cols-[44px_1fr] border-t border-ink/15 py-5"><span class="grid h-8 w-8 place-items-center rounded-full bg-chain text-[16px] font-bold">3</span><div><h3 class="text-[19px] font-semibold">Three-speed hub</h3><p class="mt-1 text-[17px] text-slate">Original, opened and greased</p></div></li>
+      <li class="grid grid-cols-[44px_1fr] border-t border-ink/15 py-5"><span class="grid h-8 w-8 place-items-center rounded-full bg-chain text-[16px] font-bold">4</span><div><h3 class="text-[19px] font-semibold">Grips</h3><p class="mt-1 text-[17px] text-slate">Same leather as the saddle</p></div></li>
+      <li class="grid grid-cols-[44px_1fr] border-t border-ink/15 py-5"><span class="grid h-8 w-8 place-items-center rounded-full bg-chain text-[16px] font-bold">5</span><div><h3 class="text-[19px] font-semibold">Front wheel</h3><p class="mt-1 text-[17px] text-slate">New rim and 36 new spokes</p></div></li>
+    </ol>
+  </section>
+
+  <section class="mx-auto w-[1240px] pb-28 pt-4">
+    <h2 class="font-display text-[56px] font-bold leading-[0.95] tracking-tight">Also ready to ride</h2>
+    <div class="mt-10 grid grid-cols-2 gap-8">
+    <a href="product.html" class="group block">
+      <div class="flex h-[400px] items-end justify-center rounded-2xl bg-mist px-12 pb-10 transition-colors duration-300 group-hover:bg-chain">
+        <img src="../assets/bike-gal.svg" alt="Gal, a refurbished bicycle" class="w-full transition-transform duration-500 group-hover:translate-x-2">
+      </div>
+      <div class="mt-5 flex items-baseline justify-between"><h3 class="font-display text-[28px] font-bold">Gal</h3><p class="text-[19px] font-semibold tabular-nums">₪1,280</p></div>
+      <p class="mt-1 text-[17px] text-slate">Low step, basket, one size</p>
+    </a>
+    <a href="product.html" class="group block">
+      <div class="flex h-[400px] items-end justify-center rounded-2xl bg-mist px-12 pb-10 transition-colors duration-300 group-hover:bg-chain">
+        <img src="../assets/bike-rotem.svg" alt="Rotem, a refurbished bicycle" class="w-full transition-transform duration-500 group-hover:translate-x-2">
+      </div>
+      <div class="mt-5 flex items-baseline justify-between"><h3 class="font-display text-[28px] font-bold">Rotem</h3><p class="text-[19px] font-semibold tabular-nums">₪1,900</p></div>
+      <p class="mt-1 text-[17px] text-slate">Eight speeds, light, 56 cm</p>
+    </a>
+    </div>
+  </section>
+</main>
+<footer class="bg-petrol text-[17px] text-white">
+  <div class="mx-auto grid w-[1240px] grid-cols-[1fr_auto_auto_auto] gap-20 py-16">
+    <div><p class="logo inline-flex items-center gap-3 text-[30px] font-bold tracking-tight" dir="ltr"><svg viewBox="0 0 32 32" class="h-8 w-8" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="16" cy="16" r="13.5" stroke-width="3"/><path d="M16 3v26M4.700 9.500l22.600 13M27.300 9.500l-22.600 13" stroke-width="1.800"/><circle cx="16" cy="16" r="4.500" fill="currentColor" stroke="none"/></svg>Saltspoke</p></div>
+    <div><h2 class="font-semibold text-chain">Workshop</h2><p class="mt-2 leading-relaxed">12 Rope Street, Jaffa Port</p></div>
+    <div><h2 class="font-semibold text-chain">Open</h2><p class="mt-2 leading-relaxed">Sunday to Thursday 8:00–18:00<br>Friday 8:00–13:00</p></div>
+    <div><h2 class="font-semibold text-chain">Talk to us</h2><p class="mt-2 leading-relaxed">03-555-0142<br>hello@saltspoke.example</p></div>
+  </div>
+</footer>
+<script>
+  // The menu opens on a click and closes on Escape or a click anywhere else.
+  const toggle = document.getElementById('menu-button');
+  const menu = document.getElementById('menu');
+  const setOpen = (open) => {
+    toggle.setAttribute('aria-expanded', open);
+    menu.toggleAttribute('data-open', open);
+    menu.inert = !open;
+  };
+  toggle.addEventListener('click', (e) => { e.stopPropagation(); setOpen(toggle.getAttribute('aria-expanded') !== 'true'); });
+  document.addEventListener('click', (e) => { if (!menu.contains(e.target)) setOpen(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+</script>
+<script>
+  for (const input of document.querySelectorAll('input[name="colour"]')) {
+    input.addEventListener('change', () => {
+      document.getElementById('stage').style.setProperty('--frame', input.value);
+      document.getElementById('colour').textContent = input.dataset.name;
+    });
+  }
+</script>
+</body>
+</html>

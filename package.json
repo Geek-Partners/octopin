@@ -1,0 +1,62 @@
+{
+  "name": "octopin",
+  "productName": "Octopin",
+  "version": "0.10.0",
+  "description": "A light, self-hosted app for reviewing web pages with pinned comments",
+  "private": true,
+  "author": "Geek Partners",
+  "license": "MIT",
+  "homepage": "https://github.com/Geek-Partners/octopin",
+  "type": "module",
+  "main": "dist/desktop/main.cjs",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev:core": "tsx watch src/core/main.ts",
+    "dev:ui": "node src/ui/dev/server.ts",
+    "build:ui": "vite build",
+    "build:core": "node scripts/build-core.mjs",
+    "build:rust": "node scripts/build-rust.mjs",
+    "check:rust": "node scripts/build-rust.mjs --check",
+    "build:desktop": "node scripts/build-desktop.mjs",
+    "build": "npm run build:ui && npm run build:core && npm run build:desktop",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --root .",
+    "check": "npm run typecheck && npm run test && npm run build",
+    "docker:build": "docker build -t octopin:latest .",
+    "docker:up": "node scripts/docker-up.mjs",
+    "docker:down": "docker stop octopin",
+    "desktop": "npm run build:desktop && electron .",
+    "dist:mac": "npm run build && npm run build:rust && electron-builder --mac --arm64",
+    "install:mac": "node scripts/install-mac.mjs",
+    "dist:linux": "npm run build:desktop && electron-builder --linux AppImage --x64 --arm64"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@tailwindcss/browser": "^4.3.5",
+    "chokidar": "^6.0.1",
+    "playwright-core": "^1.66.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "lucide-react": "^1.91.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,126 @@
+@import 'tailwindcss' source('.');
+
+/* Latin only; other scripts, such as Hebrew comments, use the system font. */
+@font-face {
+  font-family: 'Inter';
+  font-weight: 100 900;
+  font-display: block;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+}
+
+@theme {
+  --font-sans: 'Inter', system-ui, sans-serif;
+  /* Dark only. Accent and danger are fills under white text; their -text versions are for words. */
+  --color-accent: #2563eb;
+  --color-accent-dark: #1d4ed8;
+  --color-accent-text: #7aa7ff;
+  --color-canvas: #0c0c0d;
+  --color-dot: #262629;
+  --color-surface: #161618;
+  --color-raised: #1f1f22;
+  --color-hover: #2a2a2e;
+  --color-press: #37373c;
+  --color-line: #303035;
+  --color-ink: #f3f3f4;
+  --color-muted: #a3a3ab;
+  /* Something from Claude that was not looked at yet. */
+  --color-new: #ffb224;
+  --color-danger: #c02626;
+  --color-danger-text: #ff8a8a;
+  --radius-ui: 8px;
+  --shadow-frame: 0 0 0 1px rgb(255 255 255 / 0.07), 0 8px 28px rgb(0 0 0 / 0.5);
+  --shadow-float: 0 0 0 1px rgb(255 255 255 / 0.1), 0 12px 36px rgb(0 0 0 / 0.6);
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  /* The reviewed pages keep their own colours: our dark look must not switch on theirs. */
+  iframe {
+    color-scheme: light;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+  body {
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--color-ink);
+    background: var(--color-canvas);
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent-text);
+    outline-offset: 1px;
+  }
+  button:not(:disabled),
+  label,
+  select {
+    cursor: pointer;
+  }
+  dialog::backdrop {
+    background: rgb(0 0 0 / 0.6);
+  }
+}
+
+/* The window has no title bar on macOS: the tab bar moves it, its controls still work. */
+.drag-window {
+  -webkit-app-region: drag;
+}
+.drag-window :is(button, a, input) {
+  -webkit-app-region: no-drag;
+}
+
+/* ---- Canvas ---- */
+
+.viewport {
+  cursor: default;
+  touch-action: none;
+}
+.viewport[data-mode='comment'] {
+  /* The tip of the pin, bottom left, is where the comment lands. */
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M13 2a11 11 0 1 1 0 22H2V13A11 11 0 0 1 13 2Z' fill='%232563EB' stroke='white' stroke-width='2'/%3E%3Cpath d='M13 8.5v9M8.5 13h9' stroke='white' stroke-width='1.75' stroke-linecap='round'/%3E%3C/svg%3E")
+      2 24,
+    crosshair;
+}
+.viewport[data-hand='open'] {
+  cursor: grab;
+}
+.viewport[data-hand='closed'] {
+  cursor: grabbing;
+}
+/* Pages only receive the pointer in interact mode; otherwise the canvas does. */
+.viewport:not([data-mode='interact']) iframe,
+.viewport[data-hand] iframe {
+  pointer-events: none;
+}
+
+/* Labels and pins: their positions follow the zoom (--z), their size on screen does not. */
+.at {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(calc(var(--z) * var(--x) * 1px), calc(var(--z) * var(--y) * 1px));
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+.appear {
+  animation: appear 120ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
